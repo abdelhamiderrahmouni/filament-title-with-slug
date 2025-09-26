@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'permalink_label' => 'Tautan:',
     'permalink_label_link_visit' => 'Kunjungi',

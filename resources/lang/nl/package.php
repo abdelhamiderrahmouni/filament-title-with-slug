@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'permalink_label' => 'Permalink:',
     'permalink_label_link_visit' => 'Bezoeken',

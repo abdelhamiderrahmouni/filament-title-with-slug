@@ -8,7 +8,7 @@ use Closure;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Support\Str;
 
-class SlugInput extends TextInput
+final class SlugInput extends TextInput
 {
     protected string $view = 'filament-title-with-slug::forms.fields.slug-input';
 

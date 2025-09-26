@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Camya\Filament\Forms\Components\TitleWithSlugInput;
 use Camya\Filament\Tests\Support\Record;
 use Camya\Filament\Tests\Support\TestableForm;

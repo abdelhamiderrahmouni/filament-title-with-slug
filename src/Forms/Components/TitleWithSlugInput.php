@@ -12,7 +12,7 @@ use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
-class TitleWithSlugInput
+final class TitleWithSlugInput
 {
     public static function make(
 
@@ -64,7 +64,7 @@ class TitleWithSlugInput
             ->disableAutocomplete()
             ->rules($titleRules)
             ->extraInputAttributes($titleExtraInputAttributes ?? ['class' => 'text-xl font-semibold'])
-            ->beforeStateDehydrated(fn (TextInput $component, $state) => $component->state(trim($state)))
+            ->beforeStateDehydrated(fn (TextInput $component, $state) => $component->state(mb_trim($state)))
             ->afterStateUpdated(
                 function (
                     $state,
@@ -153,7 +153,7 @@ class TitleWithSlugInput
                     $fieldSlug,
                     $slugAfterStateUpdated,
                 ) {
-                    $text = trim($state) === ''
+                    $text = mb_trim($state) === ''
                         ? $get($fieldTitle)
                         : $get($fieldSlug);
 
@@ -190,9 +190,9 @@ class TitleWithSlugInput
     }
 
     /** Fallback slugifier, over-writable with slugSlugifier parameter. */
-    protected static function slugify(?Closure $slugifier, ?string $text): string
+    private static function slugify(?Closure $slugifier, ?string $text): string
     {
-        if (is_null($text) || ! trim($text)) {
+        if (is_null($text) || ! mb_trim($text)) {
             return '';
         }
 

@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Camya\Filament;
 
 use Spatie\LaravelPackageTools\Package;
-use Spatie\LaravelPackageTools\PackageServiceProvider;
 
-class FilamentTitleWithSlugServiceProvider extends PluginServiceProvider
+final class FilamentTitleWithSlugServiceProvider extends PluginServiceProvider
 {
     public function configurePackage(Package $package): void
     {
